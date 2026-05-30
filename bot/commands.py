@@ -1087,10 +1087,7 @@ def cmd_show_memories(user_id, api: MessagingApi):
     for entry in recent:
         date_str = entry.get("date", "")[:10]
         rest_name, food_item = _resolve_log_entry_names(entry, user_id)
-        if rest_name and food_item:
-            name = f"{rest_name} · {food_item}"
-        else:
-            name = rest_name or food_item or "Meal"
+        name = food_item or rest_name or "Meal"
         amount = entry.get("amount")
         rating = entry.get("rating")
         line = f"• {date_str} — {name}"
@@ -1113,10 +1110,7 @@ def cmd_show_photos(user_id, api: MessagingApi):
     for entry in recent:
         date_str = entry.get("date", "")[:10]
         rest_name, food_item = _resolve_log_entry_names(entry, user_id)
-        if rest_name and food_item:
-            name = f"{rest_name} · {food_item}"
-        else:
-            name = rest_name or food_item or "Meal"
+        name = food_item or rest_name or "Meal"
         amount = entry.get("amount")
         rating = entry.get("rating")
         line = f"📷 {date_str} — {name}"
